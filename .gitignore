@@ -1,0 +1,24 @@
+# Restricted source data
+/combine_results.csv
+
+# Excel and other workbook files
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+
+# Downloaded archives
+*.zip
+
+# Temporary and local system files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.#*
+.DS_Store
+__pycache__/
+tmp/
+temp/
+
