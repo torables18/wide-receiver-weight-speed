@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFL Combine Wide Receiver Speed and Weight</title>
+<style>
+:root { --ink:#10233f; --muted:#5f6f85; --navy:#102a43; --blue:#3b82f6; --orange:#f97316; --pale:#f4f7fb; --line:#d8e1ec; --green:#0f766e; }
+* { box-sizing:border-box; }
+body { margin:0; background:#eef3f8; color:var(--ink); font-family:Arial,Helvetica,sans-serif; line-height:1.55; }
+.page { max-width:1180px; margin:0 auto; background:#fff; min-height:100vh; }
+header { background:linear-gradient(135deg,#102a43 0%,#174f72 100%); color:#fff; padding:54px 64px 48px; }
+.eyebrow { margin:0 0 12px; text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:#b7d7ed; }
+h1 { margin:0; max-width:850px; font-size:clamp(34px,5vw,58px); line-height:1.04; letter-spacing:-.035em; }
+.dek { margin:20px 0 0; max-width:780px; color:#e5f0f7; font-size:18px; }
+main { padding:34px 64px 70px; }
+.question { font-size:20px; max-width:900px; margin:0 0 24px; }
+.callout { border-left:6px solid var(--orange); background:#fff7ed; padding:26px 30px; margin:0 0 34px; border-radius:0 12px 12px 0; }
+.callout .eyebrow { color:#9a3412; }
+.callout h2 { margin:0 0 8px; font-size:30px; line-height:1.15; }
+.callout p:last-child { margin-bottom:0; }
+.stat-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 38px; }
+.stat { background:var(--pale); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.stat .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+.stat .value { display:block; margin-top:3px; font-size:25px; font-weight:700; color:var(--navy); }
+.stat .note { color:var(--muted); font-size:12px; }
+h2.section-title { margin:46px 0 12px; font-size:27px; letter-spacing:-.02em; }
+h3 { margin:0 0 12px; font-size:18px; }
+p { max-width:900px; }
+.charts { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:18px; }
+.chart-card { border:1px solid var(--line); border-radius:14px; padding:18px 18px 12px; background:#fff; }
+.chart-card.wide { grid-column:1 / -1; }
+.chart-note { color:var(--muted); font-size:13px; margin:8px 0 0; }
+.chart-svg { width:100%; height:auto; display:block; }
+.grid { stroke:#e8eef5; stroke-width:1; }
+.axis { stroke:#8b9aab; stroke-width:1.2; }
+.zero-line { stroke:#10233f; stroke-width:1.4; stroke-dasharray:5 5; }
+.ci-line { stroke:#f97316; stroke-width:7; stroke-linecap:round; }
+.ci-cap { stroke:#f97316; stroke-width:2; }
+.point { fill:#102a43; stroke:#fff; stroke-width:3; }
+.bar { opacity:.94; }
+.axis-label,.category-label,.axis-title,.value-label { fill:#425466; font-size:12px; }
+.value-label { fill:#10233f; font-weight:700; font-size:13px; }
+.axis-title { font-size:12px; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.panel { background:var(--pale); border:1px solid var(--line); border-radius:14px; padding:24px 26px; }
+.panel h3 { color:var(--navy); }
+ul { padding-left:22px; max-width:900px; }
+li { margin:7px 0; }
+.recommendation { border:1px solid #b7d7ed; background:#eff8ff; border-radius:14px; padding:24px 28px; }
+.recommendation strong { color:var(--green); }
+.trace { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+table { border-collapse:collapse; width:100%; min-width:680px; font-size:13px; }
+th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#eef3f8; color:var(--navy); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+tr:last-child td { border-bottom:0; }
+code { color:#174f72; background:#eef3f8; padding:2px 5px; border-radius:4px; }
+footer { margin-top:46px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+@media (max-width:760px) { header,main { padding-left:22px; padding-right:22px; } .stat-strip,.charts,.two-col { grid-template-columns:1fr; } .chart-card.wide { grid-column:auto; } }
+@media print { body { background:#fff; } .page { max-width:none; } header { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .chart-card,.panel,.callout,.recommendation { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <p class="eyebrow">M310 Analytics in Sport · NFL Scouting Combine</p>
+  <h1>Weight and 40-yard dash performance among wide receivers</h1>
+  <p class="dek">A focused, player-level comparison for historical scouting context.</p>
+</header>
+<main>
+  <p class="question"><strong>Research question:</strong> Do heavier wide receivers record slower 40-yard dash times than lighter wide receivers? The intended stakeholder is an NFL scouting director.</p>
+
+  <section class="callout">
+    <p class="eyebrow">Primary finding</p>
+    <h2>Heavier wide receivers recorded slower average dash times.</h2>
+    <p>The heavier group averaged <span class="metric" data-check="Checks!B33" title="Heavier mean forty (s) from Checks row 33">4.497</span> seconds versus <span class="metric" data-check="Checks!B32" title="Lighter mean forty (s) from Checks row 32">4.448</span> seconds for the lighter group. The estimated difference was <span class="metric" data-check="Checks!B36" title="Mean difference, heavier - lighter (s) from Checks row 36">0.049</span> seconds, with <span class="metric" data-check="Checks!B40" title="Two-sided p-value from Checks row 40">p = 0.005493</span> and a 95% confidence interval of <span class="metric" data-check="Checks!B42" title="95% CI lower bound (s) from Checks row 42">0.015</span> to <span class="metric" data-check="Checks!B43" title="95% CI upper bound (s) from Checks row 43">0.084</span> seconds.</p>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat"><span class="label">Lighter group</span><span class="value"><span class="metric" data-check="Checks!B28" title="Lighter sample size from Checks row 28">49</span> players</span><span class="note">≤ <span class="metric" data-check="Checks!B22" title="Approved weight cutoff (lb) from Checks row 22">199</span> lb</span></div>
+    <div class="stat"><span class="label">Heavier group</span><span class="value"><span class="metric" data-check="Checks!B29" title="Heavier sample size from Checks row 29">48</span> players</span><span class="note">&gt; <span class="metric" data-check="Checks!B22" title="Approved weight cutoff (lb) from Checks row 22">199</span> lb</span></div>
+    <div class="stat"><span class="label">Welch test</span><span class="value"><span class="metric" data-check="Checks!B40" title="Two-sided p-value from Checks row 40">0.005493</span></span><span class="note">two-sided p-value</span></div>
+    <div class="stat"><span class="label">Effect size</span><span class="value">d = <span class="metric" data-check="Checks!B41" title="Cohen&#x27;s d from Checks row 41">0.58</span></span><span class="note">pooled standard deviation</span></div>
+  </div>
+
+  <h2 class="section-title">What the comparison shows</h2>
+  <div class="charts">
+    <figure class="chart-card">
+      <h3>Heavier wide receivers averaged 0.049 seconds slower</h3>
+      <svg class="chart-svg" viewBox="0 0 640 330" role="img" aria-label="Heavier wide receivers averaged 0.049 seconds slower"><title>Heavier wide receivers averaged 0.049 seconds slower</title><line class="grid" x1="72" y1="260.0" x2="616" y2="260.0" /><text class="axis-label" x="60" y="264.0" text-anchor="end">0</text><line class="grid" x1="72" y1="214.4" x2="616" y2="214.4" /><text class="axis-label" x="60" y="218.4" text-anchor="end">1</text><line class="grid" x1="72" y1="168.8" x2="616" y2="168.8" /><text class="axis-label" x="60" y="172.8" text-anchor="end">2</text><line class="grid" x1="72" y1="123.2" x2="616" y2="123.2" /><text class="axis-label" x="60" y="127.2" text-anchor="end">3</text><line class="grid" x1="72" y1="77.6" x2="616" y2="77.6" /><text class="axis-label" x="60" y="81.6" text-anchor="end">4</text><line class="grid" x1="72" y1="32.0" x2="616" y2="32.0" /><text class="axis-label" x="60" y="36.0" text-anchor="end">5</text><line class="axis" x1="72" y1="260" x2="616" y2="260" /><text class="axis-title" x="18" y="146.0" transform="rotate(-90 18 146.0)" text-anchor="middle">Mean 40-yard dash time (seconds)</text><rect class="bar" x="192.0" y="57.2" width="130" height="202.8" rx="8" fill="#3B82F6" /><text class="value-label" x="257.0" y="47.2" text-anchor="middle">4.448</text><text class="category-label" x="257.0" y="288" text-anchor="middle">Lighter</text><rect class="bar" x="376.9" y="54.9" width="130" height="205.1" rx="8" fill="#F97316" /><text class="value-label" x="441.9" y="44.9" text-anchor="middle">4.497</text><text class="category-label" x="441.9" y="288" text-anchor="middle">Heavier</text></svg>
+      <figcaption class="chart-note">Bars use a zero baseline. Lower times indicate faster recorded Combine performance.</figcaption>
+    </figure>
+    <figure class="chart-card">
+      <h3>The estimated heavier-group difference stayed above zero</h3>
+      <svg class="chart-svg" viewBox="0 0 640 300" role="img" aria-label="The estimated heavier-group difference stayed above zero"><title>The estimated heavier-group difference stayed above zero</title><line class="grid" x1="72.0" y1="46" x2="72.0" y2="228" /><text class="axis-label" x="72.0" y="256" text-anchor="middle">0.000</text><line class="grid" x1="208.0" y1="46" x2="208.0" y2="228" /><text class="axis-label" x="208.0" y="256" text-anchor="middle">0.025</text><line class="grid" x1="344.0" y1="46" x2="344.0" y2="228" /><text class="axis-label" x="344.0" y="256" text-anchor="middle">0.050</text><line class="grid" x1="480.0" y1="46" x2="480.0" y2="228" /><text class="axis-label" x="480.0" y="256" text-anchor="middle">0.075</text><line class="grid" x1="616.0" y1="46" x2="616.0" y2="228" /><text class="axis-label" x="616.0" y="256" text-anchor="middle">0.100</text><line class="axis" x1="72" y1="228" x2="616" y2="228" /><line class="zero-line" x1="72.0" y1="46" x2="72.0" y2="228" /><line class="ci-line" x1="152.9" y1="137.0" x2="527.8" y2="137.0" /><line class="ci-cap" x1="152.9" y1="122.0" x2="152.9" y2="152.0" /><line class="ci-cap" x1="527.8" y1="122.0" x2="527.8" y2="152.0" /><circle class="point" cx="340.3" cy="137.0" r="8" /><text class="value-label" x="340.3" y="115.0" text-anchor="middle">0.049 s</text><text class="axis-title" x="320" y="286" text-anchor="middle">Heavier minus lighter mean dash time (seconds)</text></svg>
+      <figcaption class="chart-note">The horizontal interval is the 95% Welch confidence interval for heavier minus lighter mean time. The axis begins at zero.</figcaption>
+    </figure>
+    <figure class="chart-card wide">
+      <h3>The approved weight groups were nearly balanced (49 vs 48)</h3>
+      <svg class="chart-svg" viewBox="0 0 640 330" role="img" aria-label="The approved weight groups were nearly balanced (49 vs 48)"><title>The approved weight groups were nearly balanced (49 vs 48)</title><line class="grid" x1="72" y1="260.0" x2="616" y2="260.0" /><text class="axis-label" x="60" y="264.0" text-anchor="end">0</text><line class="grid" x1="72" y1="222.0" x2="616" y2="222.0" /><text class="axis-label" x="60" y="226.0" text-anchor="end">10</text><line class="grid" x1="72" y1="184.0" x2="616" y2="184.0" /><text class="axis-label" x="60" y="188.0" text-anchor="end">20</text><line class="grid" x1="72" y1="146.0" x2="616" y2="146.0" /><text class="axis-label" x="60" y="150.0" text-anchor="end">30</text><line class="grid" x1="72" y1="108.0" x2="616" y2="108.0" /><text class="axis-label" x="60" y="112.0" text-anchor="end">40</text><line class="grid" x1="72" y1="70.0" x2="616" y2="70.0" /><text class="axis-label" x="60" y="74.0" text-anchor="end">50</text><line class="grid" x1="72" y1="32.0" x2="616" y2="32.0" /><text class="axis-label" x="60" y="36.0" text-anchor="end">60</text><line class="axis" x1="72" y1="260" x2="616" y2="260" /><text class="axis-title" x="18" y="146.0" transform="rotate(-90 18 146.0)" text-anchor="middle">Players with valid dash times (count)</text><rect class="bar" x="192.0" y="73.8" width="130" height="186.2" rx="8" fill="#3B82F6" /><text class="value-label" x="257.0" y="63.8" text-anchor="middle">49</text><text class="category-label" x="257.0" y="288" text-anchor="middle">Lighter</text><rect class="bar" x="376.9" y="77.6" width="130" height="182.4" rx="8" fill="#F97316" /><text class="value-label" x="441.9" y="67.6" text-anchor="middle">48</text><text class="category-label" x="441.9" y="288" text-anchor="middle">Heavier</text></svg>
+      <figcaption class="chart-note">Counts include only players with valid recorded 40-yard dash times. The axis begins at zero.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="section-title">Observed comparison</h2>
+  <div class="two-col">
+    <div class="panel"><h3>Lighter group</h3><p><strong>n = <span class="metric" data-check="Checks!B28" title="Lighter sample size from Checks row 28">49</span></strong>; mean weight = <strong><span class="metric" data-check="Checks!B30" title="Lighter mean weight (lb) from Checks row 30">185.0</span> lb</strong>; mean dash time = <strong><span class="metric" data-check="Checks!B32" title="Lighter mean forty (s) from Checks row 32">4.448</span> s</strong>; SD = <strong><span class="metric" data-check="Checks!B34" title="Lighter forty SD (s) from Checks row 34">0.084</span> s</strong>.</p></div>
+    <div class="panel"><h3>Heavier group</h3><p><strong>n = <span class="metric" data-check="Checks!B29" title="Heavier sample size from Checks row 29">48</span></strong>; mean weight = <strong><span class="metric" data-check="Checks!B31" title="Heavier mean weight (lb) from Checks row 31">209.8</span> lb</strong>; mean dash time = <strong><span class="metric" data-check="Checks!B33" title="Heavier mean forty (s) from Checks row 33">4.497</span> s</strong>; SD = <strong><span class="metric" data-check="Checks!B35" title="Heavier forty SD (s) from Checks row 35">0.087</span> s</strong>.</p></div>
+  </div>
+  <p>The heavier-minus-lighter mean difference was <strong><span class="metric" data-check="Checks!B36" title="Mean difference, heavier - lighter (s) from Checks row 36">0.049</span> seconds</strong>; positive values indicate slower average times for the heavier group.</p>
+
+  <h2 class="section-title">Methodology</h2>
+  <p>The analysis uses the local <strong>NFL Big Data Bowl 2027 dataset</strong>, <code>combine_results.csv</code>, and includes wide receivers identified by <code>combine_position = WR</code> with <code>draft_year</code> values 2023–2025. The approved cutoff is the median-based <span class="metric" data-check="Checks!B22" title="Approved weight cutoff (lb) from Checks row 22">199</span>-pound rule: lighter is at or below the cutoff and heavier is above it.</p>
+  <p>All <span class="metric" data-check="Checks!B7" title="Data wide receiver rows from Checks row 7">107</span> in-scope wide receivers remain on the workbook's <code>Data</code> sheet. The <span class="metric" data-check="Checks!B14" title="Missing Data forty from Checks row 14">10</span> records without a valid dash time are preserved but excluded from the <span class="metric" data-check="Checks!B16" title="Clean complete-case rows from Checks row 16">97</span>-player statistical comparison. No values were imputed, and no valid observations were removed.</p>
+  <p>The approved test is a two-sided Welch independent-samples t-test at α = <span class="metric" data-check="Checks!B23" title="Approved significance level from Checks row 23">0.05</span>. Cohen's d uses the pooled within-group standard deviation. The confidence interval uses Welch's degrees of freedom.</p>
+
+  <h2 class="section-title">Statistical significance</h2>
+  <div class="panel">
+    <p>The observed difference is statistically significant at the approved alpha level. The Welch statistic was <strong>t = <span class="metric" data-check="Checks!B38" title="Welch t-statistic from Checks row 38">2.842</span></strong> with <strong>df = <span class="metric" data-check="Checks!B39" title="Welch degrees of freedom from Checks row 39">94.766</span></strong>, and <span class="metric" data-check="Checks!B40" title="Two-sided p-value from Checks row 40">p = 0.005493</span>. The confidence interval remains above zero, which is consistent with slower average recorded times in the heavier group.</p>
+  </div>
+
+  <h2 class="section-title">Practical scouting relevance</h2>
+  <div class="panel">
+    <p>The mean difference is about <span class="metric" data-check="Checks!B36" title="Mean difference, heavier - lighter (s) from Checks row 36">0.049</span> seconds, and the standardized difference is <strong>d = <span class="metric" data-check="Checks!B41" title="Cohen&#x27;s d from Checks row 41">0.58</span></strong>. That magnitude may be relevant in a scouting conversation, but statistical significance does not automatically establish a meaningful football advantage. The result should be considered alongside film, role, athletic profile, and other Combine measures.</p>
+  </div>
+
+  <h2 class="section-title">Bounded recommendation</h2>
+  <div class="recommendation">
+    <p><strong>Use the result as context, not as a screening rule.</strong> The scouting director can treat the observed heavier-group time difference as one historical signal when comparing wide receivers. Do not automatically exclude heavier receivers, and do not treat <span class="metric" data-check="Checks!B22" title="Approved weight cutoff (lb) from Checks row 22">199</span> pounds as a universal scouting threshold. Confirm any player-level judgment with broader evidence.</p>
+  </div>
+
+  <h2 class="section-title">Limitations</h2>
+  <ul>
+    <li><span class="metric" data-check="Checks!B14" title="Missing Data forty from Checks row 14">10</span> wide receivers lacked a recorded dash time. Their records were preserved but not included in the test.</li>
+    <li>The lighter group's dash-time distribution was right-skewed, and <span class="metric" data-check="Checks!B52" title="Lighter Tukey IQR outlier count from Checks row 52">4</span> potential Tukey IQR outliers were retained because no measurement errors were identified.</li>
+    <li>Player characteristics such as height, body composition, training, and role were not controlled in this two-group comparison.</li>
+    <li>Combine 40-yard dash performance is not the same as game speed or overall football performance.</li>
+    <li>Consistency of Combine timing conditions across draft years was not verified, so year-to-year testing differences may affect recorded times.</li>
+    <li>The evidence is observational and limited to the sampled 2023–2025 Combine wide receivers. It supports an association, not a causal claim or universal threshold.</li>
+  </ul>
+
+  <h2 class="section-title">Numerical traceability</h2>
+  <p>Every number used in the report and its charts is sourced from the workbook's <code>Checks</code> sheet. The source rows below are the verification points used by the report builder.</p>
+  <div class="trace"><table><thead><tr><th>Report item</th><th>Checks cell</th><th>Checks row</th><th>Value</th></tr></thead><tbody><tr><td>In-scope WR population</td><td><code>Checks!B7</code></td><td>Data wide receiver rows</td><td>107</td></tr>
+<tr><td>2023 WR count</td><td><code>Checks!B9</code></td><td>Data 2023 count</td><td>39</td></tr>
+<tr><td>2024 WR count</td><td><code>Checks!B10</code></td><td>Data 2024 count</td><td>31</td></tr>
+<tr><td>2025 WR count</td><td><code>Checks!B11</code></td><td>Data 2025 count</td><td>37</td></tr>
+<tr><td>Missing dash times</td><td><code>Checks!B14</code></td><td>Missing Data forty</td><td>10</td></tr>
+<tr><td>Complete analytic cases</td><td><code>Checks!B16</code></td><td>Clean complete-case rows</td><td>97</td></tr>
+<tr><td>Approved cutoff</td><td><code>Checks!B22</code></td><td>Approved weight cutoff (lb)</td><td>199</td></tr>
+<tr><td>Approved significance level</td><td><code>Checks!B23</code></td><td>Approved significance level</td><td>0.05</td></tr>
+<tr><td>Lighter group sample size</td><td><code>Checks!B28</code></td><td>Lighter sample size</td><td>49</td></tr>
+<tr><td>Heavier group sample size</td><td><code>Checks!B29</code></td><td>Heavier sample size</td><td>48</td></tr>
+<tr><td>Lighter mean weight</td><td><code>Checks!B30</code></td><td>Lighter mean weight (lb)</td><td>185.0</td></tr>
+<tr><td>Heavier mean weight</td><td><code>Checks!B31</code></td><td>Heavier mean weight (lb)</td><td>209.8</td></tr>
+<tr><td>Lighter mean dash time</td><td><code>Checks!B32</code></td><td>Lighter mean forty (s)</td><td>4.448</td></tr>
+<tr><td>Heavier mean dash time</td><td><code>Checks!B33</code></td><td>Heavier mean forty (s)</td><td>4.497</td></tr>
+<tr><td>Lighter dash SD</td><td><code>Checks!B34</code></td><td>Lighter forty SD (s)</td><td>0.084</td></tr>
+<tr><td>Heavier dash SD</td><td><code>Checks!B35</code></td><td>Heavier forty SD (s)</td><td>0.087</td></tr>
+<tr><td>Mean difference</td><td><code>Checks!B36</code></td><td>Mean difference, heavier - lighter (s)</td><td>0.049</td></tr>
+<tr><td>Welch t-statistic</td><td><code>Checks!B38</code></td><td>Welch t-statistic</td><td>2.842</td></tr>
+<tr><td>Welch degrees of freedom</td><td><code>Checks!B39</code></td><td>Welch degrees of freedom</td><td>94.766</td></tr>
+<tr><td>Two-sided p-value</td><td><code>Checks!B40</code></td><td>Two-sided p-value</td><td>0.005493</td></tr>
+<tr><td>Cohen&#x27;s d</td><td><code>Checks!B41</code></td><td>Cohen&#x27;s d</td><td>0.58</td></tr>
+<tr><td>95% CI lower bound</td><td><code>Checks!B42</code></td><td>95% CI lower bound (s)</td><td>0.015</td></tr>
+<tr><td>95% CI upper bound</td><td><code>Checks!B43</code></td><td>95% CI upper bound (s)</td><td>0.084</td></tr>
+<tr><td>Potential lighter-group IQR outliers</td><td><code>Checks!B52</code></td><td>Lighter Tukey IQR outlier count</td><td>4</td></tr></tbody></table></div>
+
+  <footer>
+    <p>Source: NFL Big Data Bowl 2027 dataset, <code>combine_results.csv</code>, kept private and local. Report values were generated from the approved workbook Checks sheet. No individual player records are displayed. The HTML is self-contained and works offline.</p>
+  </footer>
+</main>
+</div>
+</body>
+</html>
